@@ -29,3 +29,22 @@ jobs:
         with:
           name: model-artifacts
           path: mlruns/
+
+      - name: Build Docker image
+        run: |
+          MODEL_PATH=$(find mlruns -type d -path "*/artifacts/model" | head -n 1)
+          echo "MODEL_PATH: $MODEL_PATH"
+          if [ -z "$MODEL_PATH" ]; then
+            echo "Error: folder artifacts/model tidak ditemukan di dalam mlruns/"
+            exit 1
+          fi
+          mlflow models build-docker -m "$MODEL_PATH" -n haidarazharamrulloh/loan-default-msml:latest
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Push Docker image
+        run: docker push haidarazharamrulloh/loan-default-msml:latest
