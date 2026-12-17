@@ -38,7 +38,7 @@ jobs:
             echo "Error: folder artifacts/model tidak ditemukan di dalam mlruns/"
             exit 1
           fi
-          mlflow models build-docker -m "$MODEL_PATH" -n haidarazharamrulloh/loan-default-msml:latest
+          mlflow models build-docker -m "$MODEL_PATH" -n haidarazharamrulloh/loan-default-msml:latest --env-manager local
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
